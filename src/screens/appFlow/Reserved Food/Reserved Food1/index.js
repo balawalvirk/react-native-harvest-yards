@@ -4,12 +4,12 @@ import {
   Image,
   Linking,
   Platform,
-  SafeAreaView,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {appStyles} from '../../../../services/utilities/appStyles';
 import auth from '@react-native-firebase/auth';
 import Header from '../../../../components/Headers';
@@ -45,7 +45,7 @@ import {
 } from '../../../../services';
 import {Loaders} from '../../../../components';
 import GetButton from '../../../../components/GetButton';
-import { scale } from 'react-native-size-matters';
+import {scale} from 'react-native-size-matters';
 
 const ReservedFood1 = ({route, navigation}) => {
   const {user} = useFirebaseAuth();
@@ -77,7 +77,9 @@ const ReservedFood1 = ({route, navigation}) => {
   const distance =
     currentLocation && location ? calculateDistance(location) : null;
   const distanceInMile = distance * 0.621371;
-  const distanceInDecimal = distanceInMile ? roundToDecimal(distanceInMile, 2) : null;
+  const distanceInDecimal = distanceInMile
+    ? roundToDecimal(distanceInMile, 2)
+    : null;
   const distanceInMiles = distanceInDecimal ? distanceInDecimal + ' Miles' : '';
   console.log('=======>', item);
   const parts = item?.address ? item.address.split(',') : [];
@@ -92,31 +94,27 @@ const ReservedFood1 = ({route, navigation}) => {
   // const appleMaps = `maps://app?saddr=${start_address}&daddr=${destination_address}`;
   const googleMapSite = `https://www.google.com/maps/dir/?api=1&destination=${distributorDetails?.latitude},${distributorDetails?.longitude}&dir_action=navigate`;
 
-
   const handleLinkPressDirection = () => {
     Linking.canOpenURL(url)
-    .then((supported) => {
+      .then(supported => {
         if (supported) {
-            return Linking.openURL(url);
+          return Linking.openURL(url);
         } else {
-            return Linking.openURL(googleMapSite);
+          return Linking.openURL(googleMapSite);
         }
-    })
-    .catch(() => {
+      })
+      .catch(() => {
         if (Platform.OS === 'ios') {
-            Linking.openURL(
-                googleMapSite
-                // appleMaps
-            );
+          Linking.openURL(
+            googleMapSite,
+            // appleMaps
+          );
         }
-    });
-};
-
+      });
+  };
 
   useEffect(() => {
-    if (selectedDate)
-
-     showAlert(selectedDate);
+    if (selectedDate) showAlert(selectedDate);
   }, [selectedDate]);
 
   useEffect(() => {
@@ -362,7 +360,7 @@ const ReservedFood1 = ({route, navigation}) => {
   };
 
   const handleDateChange = date => {
-    console.log('date',date);
+    console.log('date', date);
     setSelectedDate(date);
     setShowDateSelector(false);
   };
@@ -410,7 +408,6 @@ const ReservedFood1 = ({route, navigation}) => {
     }
   };
 
-
   return (
     <SafeAreaView style={appStyles.container}>
       <Header
@@ -439,110 +436,108 @@ const ReservedFood1 = ({route, navigation}) => {
         <View
           style={{
             marginLeft: responsiveWidth(4),
-            marginTop: responsiveHeight(3),
+            marginTop: responsiveHeight(2),
           }}>
           <Text style={appStyles.label}>
             Company Name:
             <Text
-              style={[appStyles.description, {marginTop: responsiveHeight(3)}]}>
+              style={[appStyles.description, {marginTop: responsiveHeight(2)}]}>
               {' '}
               {distributorDetails.organization}
             </Text>
           </Text>
-          <Text style={[appStyles.label, {marginTop: responsiveHeight(3)}]}>
+          <Text style={[appStyles.label, {marginTop: responsiveHeight(2)}]}>
             Address:
             <Text
-              style={[appStyles.description, {marginTop: responsiveHeight(3)}]}>
-                {' '}
+              style={[appStyles.description, {marginTop: responsiveHeight(2)}]}>
+              {' '}
               {distributorDetails.address}
             </Text>
           </Text>
-          <Text style={[appStyles.label, {marginTop: responsiveHeight(3)}]}>
+          <Text style={[appStyles.label, {marginTop: responsiveHeight(2)}]}>
             Phone number:
             <Text
-              style={[appStyles.description, {marginTop: responsiveHeight(3)}]}>
-                {' '}
+              style={[appStyles.description, {marginTop: responsiveHeight(2)}]}>
+              {' '}
               {distributorDetails.phoneNumber}
             </Text>
           </Text>
-          <View style={{flexDirection: 'row', marginTop: responsiveHeight(3)}}>
+          <View style={{flexDirection: 'row', marginTop: responsiveHeight(2)}}>
             <Text style={[appStyles.label, {marginTop: responsiveHeight(0.3)}]}>
               Hours:
             </Text>
             <Text style={appStyles.description}>
-            {' '}
+              {' '}
               {distributorDetails.openAt}
             </Text>
             <Text style={appStyles.label}> _ </Text>
             <Text style={appStyles.description}>
-            {' '}
+              {' '}
               {distributorDetails.closeAt}
             </Text>
           </View>
-       { distributorDetails?.openingDays &&   <View style={{flexDirection: 'row', marginTop: responsiveHeight(3)}}>
+          {distributorDetails?.openingDays && (
+            <View
+              style={{flexDirection: 'row', marginTop: responsiveHeight(2)}}>
+              <Text
+                style={[appStyles.label, {marginTop: responsiveHeight(0.3)}]}>
+                Days:
+              </Text>
 
-            <Text style={[appStyles.label, {marginTop: responsiveHeight(0.3)}]}>
-              Days:
-            </Text>
-
-          {distributorDetails?.openingDays.map( item=>
-           <Text style={appStyles.description}>
-           {' '}
-             {item}
-           </Text>
-
-          ) }
-
-          </View>}
-      { distributorDetails.criteria &&   <View style={{flexDirection: 'row', marginTop: responsiveHeight(3)}}>
-            <Text style={[appStyles.label, {marginTop: responsiveHeight(0.3)}]}>
-              Criteria:
-            </Text>
-            <Text style={appStyles.description}>
-            {' '}
-              {distributorDetails.criteria}
-            </Text>
-
-          </View>}
-          <Text style={[appStyles.label, {marginTop: responsiveHeight(3)}]}>
-            What we offer:
-            <Text
-              style={[appStyles.description, {marginTop: responsiveHeight(3)}]}>
+              {distributorDetails?.openingDays.map(item => (
+                <Text style={appStyles.description}> {item}</Text>
+              ))}
+            </View>
+          )}
+          {distributorDetails.criteria && (
+            <View
+              style={{flexDirection: 'row', marginTop: responsiveHeight(2)}}>
+              <Text
+                style={[appStyles.label, {marginTop: responsiveHeight(0.3)}]}>
+                Criteria:
+              </Text>
+              <Text style={appStyles.description}>
                 {' '}
+                {distributorDetails.criteria}
+              </Text>
+            </View>
+          )}
+          <Text style={[appStyles.label, {marginTop: responsiveHeight(2)}]}>
+            What we offer: {''}
+            <Text style={[appStyles.description]}>
               {distributorDetails.whatWeOffer}
             </Text>
           </Text>
           <Text style={[appStyles.label, {marginTop: responsiveHeight(3)}]}>
-
-            Website:
-          </Text>
-          <TouchableOpacity onPress={handleLinkPress}>
+            Website: {''}
             <Text
+              onPress={handleLinkPress}
               style={[
                 appStyles.description,
                 {
                   textDecorationLine: 'underline',
-                  marginTop: -responsiveHeight(2),
-                  marginLeft: responsiveWidth(13),
                 },
               ]}>
-                {' '}
               {distributorDetails.website}
             </Text>
+          </Text>
 
-          </TouchableOpacity>
-          <View style={{ alignItems:'center', paddingRight:responsiveWidth(4), marginTop:responsiveHeight(12) }}>
-          <GetButton
-          label='Get Directions'
-          customImageSource={greensend}
-          customImageMarginRight={responsiveWidth(2)}
-          customwidth={scale(220)}
-          marginTop={responsiveHeight(1)}
-          onPress={()=>handleLinkPressDirection()}
-          // onPress={() => navigation.navigate('DrawerNavigation', { screen: 'ReserveFood', params: { selectedTab: 'Favorites' } })}
-        />
-          </View>
-
+          {/* <View
+            style={{
+              alignItems: 'center',
+              paddingRight: responsiveWidth(4),
+              marginTop: responsiveHeight(5),
+            }}>
+            <GetButton
+              label="Get Directions"
+              customImageSource={greensend}
+              customImageMarginRight={responsiveWidth(2)}
+              customwidth={scale(220)}
+              marginTop={responsiveHeight(1)}
+              onPress={() => handleLinkPressDirection()}
+              // onPress={() => navigation.navigate('DrawerNavigation', { screen: 'ReserveFood', params: { selectedTab: 'Favorites' } })}
+            />
+          </View> */}
         </View>
         {showDateSelector && (
           <DateTimePicker
@@ -555,23 +550,29 @@ const ReservedFood1 = ({route, navigation}) => {
             onCancel={closeDateSelector}
           />
         )}
-
-
       </ScrollView>
-      <TouchableOpacity
-          style={[appStyles.Lubemeupcontainer, {marginTop: responsiveHeight(60),
-            bottom: responsiveHeight(2),
 
-            position: 'absolute',}]}>
-          <Button
-            label="Reserve Food"
-            onPress={() => handleReserveFood()}
-            // onPress={() => handleQR(item)}
-            ImageSource={arrowrightwhite}
-            ImageSource1={true}
-            ImageMarginLeft={responsiveWidth(3)}
-          />
-        </TouchableOpacity>
+      <View style={{position: 'absolute', alignSelf: 'center', bottom: 15}}>
+        <GetButton
+          label="Get Directions"
+          customImageSource={greensend}
+          customImageMarginRight={responsiveWidth(2)}
+          customwidth={scale(220)}
+          marginBottom={responsiveHeight(2)}
+          onPress={() => handleLinkPressDirection()}
+          // onPress={() => navigation.navigate('DrawerNavigation', { screen: 'ReserveFood', params: { selectedTab: 'Favorites' } })}
+        />
+
+        <Button
+          label="Reserve Food"
+          onPress={() => handleReserveFood()}
+          // onPress={() => handleQR(item)}
+          ImageSource={arrowrightwhite}
+          ImageSource1={true}
+          ImageMarginLeft={responsiveWidth(3)}
+        />
+      </View>
+
       <TouchableOpacity
         activeOpacity={0.8}
         style={{

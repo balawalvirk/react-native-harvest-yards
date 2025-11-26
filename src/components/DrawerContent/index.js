@@ -1,19 +1,42 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, Share, SafeAreaView, TouchableOpacity, Image } from 'react-native';
-import { appStyles } from '../../services/utilities/appStyles';
-import { colors } from '../../services/utilities/color';
-import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
-import { User, icon8, tag, Donation, Star, Info, share, Logout, HYlogowhite, Splash2 } from '../../services/utilities/assets';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  Share,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
+import {appStyles} from '../../services/utilities/appStyles';
+import {colors} from '../../services/utilities/color';
+import {
+  responsiveHeight,
+  responsiveWidth,
+} from 'react-native-responsive-dimensions';
+import {
+  User,
+  icon8,
+  tag,
+  Donation,
+  Star,
+  Info,
+  share,
+  Logout,
+  HYlogowhite,
+  Splash2,
+} from '../../services/utilities/assets';
 import Line from '../Line';
 import Buttonview from '../ButtonView';
 import Button2view from '../Button2view';
-import { ModalRemoveUser } from '../Modal';
+import {ModalRemoveUser} from '../Modal';
 import auth from '@react-native-firebase/auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { fontSize } from '../../services/utilities/fonts';
-const DrawerContent = ({ navigation }) => {
+import {fontSize} from '../../services/utilities/fonts';
+const DrawerContent = ({navigation}) => {
   const [selectedLabel, setSelectedLabel] = useState(null);
-  const [isRemoveUserModalVisible, setIsRemoveUserModalVisible] = useState(false);
+  const [isRemoveUserModalVisible, setIsRemoveUserModalVisible] =
+    useState(false);
 
   const handleRemoveUserPress = () => {
     setIsRemoveUserModalVisible(true);
@@ -21,20 +44,20 @@ const DrawerContent = ({ navigation }) => {
   const handleLogout = async () => {
     try {
       await auth().signOut();
-      await AsyncStorage.removeItem('email');
-      await AsyncStorage.removeItem('password');
+      // await AsyncStorage.removeItem('email');
+      // await AsyncStorage.removeItem('password');
       navigation.reset({
         index: 0,
-        routes: [{ name: 'AuthNavigation' }],
+        routes: [{name: 'AuthNavigation'}],
       });
     } catch (error) {
       console.error('Error signing out:', error);
     }
   };
-  const navigateToScreen = (screenName) => {
-    navigation.navigate('AppNavigation', { screen: screenName });
+  const navigateToScreen = screenName => {
+    navigation.navigate('AppNavigation', {screen: screenName});
   };
-  const handleLabelSelect = (label) => {
+  const handleLabelSelect = label => {
     setSelectedLabel(selectedLabel === label ? null : label); // Toggle selected label
     navigateToScreen(label);
   };
@@ -58,18 +81,34 @@ const DrawerContent = ({ navigation }) => {
     }
   };
   return (
-    <SafeAreaView style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: responsiveWidth(13), borderTopRightRadius: responsiveWidth(15), borderBottomRightRadius: responsiveWidth(15) }}>
-      <ScrollView contentContainerStyle={appStyles.scrollViewContainer} showsVerticalScrollIndicator={false}>
-        <Image source={Splash2} style={[appStyles.logo, { marginTop: responsiveHeight(2) }]} />
+    <SafeAreaView
+      style={{
+        flexGrow: 1,
+        backgroundColor: 'white',
+        paddingBottom: responsiveWidth(13),
+        borderTopRightRadius: responsiveWidth(15),
+        borderBottomRightRadius: responsiveWidth(15),
+      }}>
+      <ScrollView
+        contentContainerStyle={appStyles.scrollViewContainer}
+        showsVerticalScrollIndicator={false}>
+        <Image
+          source={Splash2}
+          style={[appStyles.logo, {marginTop: responsiveHeight(7)}]}
+        />
 
         <TouchableOpacity onPress={() => handleLabelSelect('Editprofile')}>
           <Buttonview
             source={User}
             text="Edit Profile"
-            customMarginRight={responsiveWidth(40)}
+            customMarginRight={responsiveWidth(35)}
             customMarginTop={responsiveHeight(1)}
-            customTextColor={selectedLabel === 'Editprofile' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'Editprofile' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'Editprofile' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'Editprofile' ? fontSize.h5 : fontSize.h10
+            }
             onPress={() => handleLabelSelect('Editprofile')}
           />
         </TouchableOpacity>
@@ -77,11 +116,15 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={icon8}
             text="Disaster Relief"
-            customMarginRight={responsiveWidth(35)}
+            customMarginRight={responsiveWidth(30)}
             customMarginTop={responsiveHeight(1)}
             customimagestyle={appStyles.imagedisaster}
-            customTextColor={selectedLabel === 'DisasterRelief' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'DisasterRelief' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'DisasterRelief' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'DisasterRelief' ? fontSize.h5 : fontSize.h10
+            }
             onPress={() => handleLabelSelect('DisasterRelief')}
           />
         </TouchableOpacity>
@@ -90,10 +133,14 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={tag}
             text="Coupons"
-            customMarginRight={responsiveWidth(43)}
+            customMarginRight={responsiveWidth(37)}
             customMarginTop={responsiveHeight(1.5)}
-            customTextColor={selectedLabel === 'Coupons' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'Coupons' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'Coupons' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'Coupons' ? fontSize.h5 : fontSize.h10
+            }
             onPress={() => handleLabelSelect('Coupons')}
           />
         </TouchableOpacity>
@@ -102,10 +149,14 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={Donation}
             text="Donations"
-            customMarginRight={responsiveWidth(41)}
+            customMarginRight={responsiveWidth(36)}
             customMarginTop={responsiveHeight(1.5)}
-            customTextColor={selectedLabel === 'NewDonation' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'NewDonation' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'NewDonation' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'NewDonation' ? fontSize.h5 : fontSize.h10
+            }
             MarginRight={-responsiveWidth(7)}
             onPress={() => handleLabelSelect('NewDonation')}
           />
@@ -115,10 +166,14 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={Star}
             text="Become a Partner"
-            customMarginRight={responsiveWidth(27)}
+            customMarginRight={responsiveWidth(22)}
             customMarginTop={responsiveHeight(1.5)}
-            customTextColor={selectedLabel === 'BecomeaPartner' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'BecomeaPartner' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'BecomeaPartner' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'BecomeaPartner' ? fontSize.h5 : fontSize.h10
+            }
             onPress={() => handleLabelSelect('BecomeaPartner')}
           />
         </TouchableOpacity>
@@ -127,10 +182,14 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={Info}
             text="Privacy Policy"
-            customMarginRight={responsiveWidth(34)}
+            customMarginRight={responsiveWidth(29)}
             customMarginTop={responsiveHeight(1.5)}
-            customTextColor={selectedLabel === 'PrivicyPolicy' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'PrivicyPolicy' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'PrivicyPolicy' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'PrivicyPolicy' ? fontSize.h5 : fontSize.h10
+            }
             onPress={() => handleLabelSelect('PrivicyPolicy')}
           />
         </TouchableOpacity>
@@ -138,10 +197,14 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={Info}
             text="About Us"
-            customMarginRight={responsiveWidth(41)}
+            customMarginRight={responsiveWidth(36)}
             customMarginTop={responsiveHeight(1.5)}
-            customTextColor={selectedLabel === 'Aboutus' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'Aboutus' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'Aboutus' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'Aboutus' ? fontSize.h5 : fontSize.h10
+            }
             onPress={() => handleLabelSelect('Aboutus')}
           />
         </TouchableOpacity>
@@ -172,10 +235,14 @@ const DrawerContent = ({ navigation }) => {
           <Buttonview
             source={Logout}
             text="Logout"
-            customMarginRight={responsiveWidth(40)}
+            customMarginRight={responsiveWidth(35)}
             customMarginTop={responsiveHeight(1.5)}
-            customTextColor={selectedLabel === 'Logout' ? colors.color4 : colors.color4}
-            customFontSize={selectedLabel === 'Logout' ? fontSize.h16 : fontSize.h10}
+            customTextColor={
+              selectedLabel === 'Logout' ? colors.color4 : colors.color4
+            }
+            customFontSize={
+              selectedLabel === 'Logout' ? fontSize.h5 : fontSize.h10
+            }
             showtxt={true}
             MarginRight={-responsiveWidth(7)}
             onPress={() => {
@@ -184,10 +251,10 @@ const DrawerContent = ({ navigation }) => {
             }}
           />
         </TouchableOpacity>
-        <View style={{ height: responsiveHeight(8) }} />
+        <View style={{height: responsiveHeight(8)}} />
       </ScrollView>
       <ModalRemoveUser
-        Logout='Logout?'
+        Logout="Logout?"
         onPress={handleLogout}
         isVisible={isRemoveUserModalVisible}
         toggleModal={() => setIsRemoveUserModalVisible(false)}

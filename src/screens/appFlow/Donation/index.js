@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { scale } from 'react-native-size-matters';
-import { View, ScrollView, SafeAreaView, Image, TouchableOpacity, FlatList } from 'react-native';
+import { View, ScrollView, Image, TouchableOpacity, FlatList } from 'react-native';
 import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
 import { appStyles } from '../../../services/utilities/appStyles';
 import Header from '../../../components/Headers';
@@ -10,6 +10,8 @@ import CardView from '../../../components/CardView';
 import { Image8 } from '../../../services/utilities/assets';
 import DonationView from '../../../components/DonationView';
 import { HelpCalloutModal } from '../../../components/Modal/Tip Modal';
+import {SafeAreaView} from 'react-native-safe-area-context';
+
 const Donation = ({ navigation }) => {
     const [isHelpCalloutModalVisible, setHelpCalloutModalVisible] = useState(false);
     const data = [

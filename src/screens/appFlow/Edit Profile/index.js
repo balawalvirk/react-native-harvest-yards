@@ -256,8 +256,8 @@ export default function EditProfile({ navigation }) {
     if (!Password) {
       showToast('Password is required');
       return false;
-    } else if (ConfirmPassword.length < 8) {
-      showToast('ConfirmPassword should be at least 8 characters');
+    } else if (ConfirmPassword.length < 6) {
+      showToast('ConfirmPassword should be at least 6 characters');
       return false;
     } else if (!ConfirmPassword) {
       showToast('Confirm Password is required');
@@ -400,11 +400,11 @@ export default function EditProfile({ navigation }) {
           />
         </View>
 
-        <Text style={[appStyles.infotxt, { marginTop: responsiveHeight(7) }]}>Secure Your Account</Text>
+        {/* <Text style={[appStyles.infotxt, { marginTop: responsiveHeight(7) }]}>Secure Your Account</Text>
         <CustomTextInput
           label="Current Password"
           keyboardType="default"
-          placeholder="Minimum 8 characters"
+          placeholder="Minimum 6 characters"
           placeholderMarginLeft={responsiveWidth(3)}
           responsiveMarginTop={3}
           TextinputWidth={responsiveWidth(67)}
@@ -416,7 +416,7 @@ export default function EditProfile({ navigation }) {
         <CustomTextInput
           label="New Password"
           keyboardType="default"
-          placeholder="Minimum 8 characters"
+          placeholder="Minimum 6 characters"
           placeholderMarginLeft={responsiveWidth(3)}
           responsiveMarginTop={7}
           TextinputWidth={responsiveWidth(67)}
@@ -428,7 +428,7 @@ export default function EditProfile({ navigation }) {
         <CustomTextInput
           label="Confirm New Password"
           keyboardType="default"
-          placeholder="Minimum 8 characters"
+          placeholder="Minimum 6 characters"
           placeholderMarginLeft={responsiveWidth(3)}
           responsiveMarginTop={7}
           TextinputWidth={responsiveWidth(67)}
@@ -436,7 +436,7 @@ export default function EditProfile({ navigation }) {
           showeye={true}
           value={ConfirmPasswordNew}
           onChangeText={(text) => setConfirmPasswordNew(text)}
-        />
+        /> */}
         <View style={[appStyles.createcheckview, { marginTop: responsiveHeight(8), marginLeft: responsiveWidth(5) }]}>
           <CustomSwitch
             // offColor={colors.color33}

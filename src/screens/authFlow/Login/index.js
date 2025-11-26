@@ -1,18 +1,41 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Image, BackHandler } from 'react-native';
-import { appStyles } from '../../../services/utilities/appStyles';
+import React, {useState, useEffect} from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  Image,
+  BackHandler,
+} from 'react-native';
+import {appStyles} from '../../../services/utilities/appStyles';
 import CustomTextInput from '../../../components/Textinputs';
 import LottieView from 'lottie-react-native';
-import { responsiveFontSize, responsiveHeight, responsiveWidth, } from 'react-native-responsive-dimensions';
+import {
+  responsiveFontSize,
+  responsiveHeight,
+  responsiveWidth,
+} from 'react-native-responsive-dimensions';
 import Checkbox from '../../../components/Checkbox';
 import Button from '../../../components/Button';
-import { Email, HYlogo, HYlogowhite, Logo, MaskGroup19, User, animation, lock, login, Splash2 } from '../../../services/utilities/assets';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  Email,
+  HYlogo,
+  HYlogowhite,
+  Logo,
+  MaskGroup19,
+  User,
+  animation,
+  lock,
+  login,
+  Splash2,
+} from '../../../services/utilities/assets';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import auth from '@react-native-firebase/auth';
-import { Loaders } from '../../../components';
-export default function Login({ navigation }) {
+import {Loaders} from '../../../components';
+export default function Login({navigation}) {
   const [checkboxChecked, setCheckboxChecked] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -55,21 +78,22 @@ export default function Login({ navigation }) {
     }
   };
   const toggleCheckbox = () => {
-    setCheckboxChecked((prevChecked) => !prevChecked);
+    setCheckboxChecked(prevChecked => !prevChecked);
   };
   const handlearrow = () => {
-    navigation.navigate('ResetPassword')
+    navigation.navigate('ResetPassword');
   };
-  const isValidEmail = (email) => {
+  const isValidEmail = email => {
     // Implement your email validation logic
     return /\S+@\S+\.\S+/.test(email);
   };
-  const capitalizeFirstLetter = (string) => {
+  const capitalizeFirstLetter = string => {
     return string.charAt(0).toUpperCase() + string.slice(1);
   };
   const handleLogin = async () => {
     try {
       setLoading(true);
+      
 
       const formattedEmail = capitalizeFirstLetter(email);
 
@@ -101,7 +125,7 @@ export default function Login({ navigation }) {
       //     text1: 'Error',
       //     text2: !email ? 'Email is required' : 'Invalid email address',
       //   });
-      //   setLoading(false); 
+      //   setLoading(false);
       //   return;
       // }
 
@@ -115,17 +139,20 @@ export default function Login({ navigation }) {
         setLoading(false);
         return;
       }
-      if (password.length < 8) {
+      if (password.length < 6) {
         Toast.show({
           type: 'error',
           text1: 'Error',
-          text2: 'Password must be at least 8 characters',
+          text2: 'Password must be at least 6 characters',
         });
         setLoading(false);
         return;
       }
 
-      const response = await auth().signInWithEmailAndPassword(email.trim().toLowerCase(), password);
+      const response = await auth().signInWithEmailAndPassword(
+        email.trim().toLowerCase(),
+        password,
+      );
 
       // Additional logic after successful login, if needed
       // console.log('Login successful!', response);
@@ -144,7 +171,7 @@ export default function Login({ navigation }) {
         await AsyncStorage.removeItem('password');
       }
       // Navigate to the next screen
-      navigation.navigate('DrawerNavigation', { screen: 'FindFood' });
+      navigation.navigate('DrawerNavigation', {screen: 'FindFood'});
     } catch (error) {
       // console.error('Error logging in:', error.message);
       Toast.show({
@@ -152,8 +179,7 @@ export default function Login({ navigation }) {
         text1: 'Error',
         text2: 'Failed to log in. Please check your Email & Password',
       });
-    }
-    finally {
+    } finally {
       setLoading(false); // Set loading to false regardless of success or error
     }
   };
@@ -173,28 +199,31 @@ export default function Login({ navigation }) {
           source={Email}
           autoCapitalize={true}
           value={email.trim()}
-          onChangeText={(text) => setEmail(text)}
+          onChangeText={text => {
+            setEmail(text), setPassword('');
+          }}
         />
         <CustomTextInput
           label="Password"
           keyboardType="default"
-          placeholder="Minimum 8 characters"
+          placeholder="Minimum 6 characters"
           placeholderMarginLeft={responsiveWidth(3)}
           responsiveMarginTop={7}
           value={password}
-          onChangeText={(text) => setPassword(text)}
+          onChangeText={text => setPassword(text)}
           TextinputWidth={responsiveWidth(67)}
           source={lock}
           showeye={true}
+          secureTextEntry={true}
         />
         <View style={appStyles.rowContainer}>
-
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <View>
               <Checkbox checked={checkboxChecked} onPress={toggleCheckbox} />
             </View>
-
-            <Text style={appStyles.rememberMeText}>Remember Me</Text>
+            <Text onPress={toggleCheckbox} style={appStyles.rememberMeText}>
+              Remember Me
+            </Text>
           </View>
           <TouchableOpacity onPress={handlearrow}>
             <Text style={appStyles.forgotPasswordText}>Forgot Password?</Text>
@@ -209,18 +238,17 @@ export default function Login({ navigation }) {
           />
         </TouchableOpacity>
 
-
         <View style={appStyles.loginbottomview}>
           {/* <Text style={appStyles.DontAccounttxt}>Don't have an account?</Text> */}
-          <TouchableOpacity onPress={() => navigation.navigate('CreateAccount')}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('CreateAccount')}>
             <View style={appStyles.AccountView}>
-              <Image source={User}
-                style={appStyles.user} />
+              <Image source={User} style={appStyles.user} />
               <Text style={appStyles.CAtxt}>Create Account</Text>
             </View>
           </TouchableOpacity>
         </View>
-        <View style={{ height: responsiveHeight(6) }} />
+        <View style={{height: responsiveHeight(6)}} />
 
         {/* {loading && (
           <View style={appStyles.loadingContainer}>
@@ -232,10 +260,7 @@ export default function Login({ navigation }) {
             />
           </View>
         )} */}
-        <Loaders.AbsolutePrimary
-          isVisible={loading}
-        />
-
+        <Loaders.AbsolutePrimary isVisible={loading} />
       </ScrollView>
     </View>
 
@@ -255,7 +280,5 @@ export default function Login({ navigation }) {
     //     onChangeText={(text) => setEmail(text)}
     //   />
     // </View>
-
-
   );
 }

@@ -1,4 +1,4 @@
-import { View, Text, Image ,ScrollView,SafeAreaView} from 'react-native'
+import { View, Text, Image ,ScrollView} from 'react-native'
 import React from 'react'
 import Header from '../../../components/Headers'
 import { responsiveFontSize, responsiveHeight, responsiveWidth, } from 'react-native-responsive-dimensions';
@@ -6,6 +6,7 @@ import { appStyles } from '../../../services/utilities/appStyles'
 import { GreenLock, HYlogowhite, Handtea, LeftButton, Logo, Redduck, } from '../../../services/utilities/assets'
 import { scale } from 'react-native-size-matters';
 import { fontFamily, fontSize } from '../../../services/utilities/fonts';
+import {SafeAreaView} from 'react-native-safe-area-context';
 export default function Index({ navigation }) {
   return (
     <SafeAreaView style={appStyles.container}>

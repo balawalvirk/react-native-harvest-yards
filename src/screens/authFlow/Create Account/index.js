@@ -1,12 +1,12 @@
-import { View, Text, TouchableOpacity, Linking, ScrollView } from 'react-native';
-import React, { useState } from 'react';
+import {View, Text, TouchableOpacity, Linking, ScrollView} from 'react-native';
+import React, {useState} from 'react';
 import Header from '../../../components/Headers';
 import Button from '../../../components/Button';
-import { colors } from '../../../services/utilities/color';
+import {colors} from '../../../services/utilities/color';
 import CustomCheckbox from '../../../components/Checkbox';
 import firestore from '@react-native-firebase/firestore';
 import MonthYearPicker from '../../../components/DatePickerInput';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {
   responsiveFontSize,
   responsiveHeight,
@@ -24,15 +24,15 @@ import {
   calendar,
 } from '../../../services/utilities/assets';
 import LottieView from 'lottie-react-native';
-import { appStyles } from '../../../services/utilities/appStyles';
+import {appStyles} from '../../../services/utilities/appStyles';
 import CustomTextInput from '../../../components/Textinputs';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import HorizontalLine from '../../../components/Line';
 import auth from '@react-native-firebase/auth';
-import { scale } from 'react-native-size-matters';
-import { Loaders } from '../../../components';
-export default function Index({ navigation }) {
+import {scale} from 'react-native-size-matters';
+import {Loaders} from '../../../components';
+export default function Index({navigation}) {
   const [firstName, setfirstName] = useState('');
   const [lastName, setlastName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -58,82 +58,81 @@ export default function Index({ navigation }) {
       });
       return;
     }
-   
-      if (firstName.length < 3) {
-        Toast.show({
-          type: 'error',
-          text1: 'Error',
-          text2: 'First name must be at least 3 characters',
-        });
-        return;
-      }
-      if (!lastName) {
-        Toast.show({
-          type: 'error',
-          text1: 'Error',
-          text2: 'Last name is required',
-        });
-        return;
-      }
-      
-        if (lastName.length < 3) {
-          Toast.show({
-            type: 'error',
-            text1: 'Error',
-            text2: 'Last name must be at least 3 characters',
-          });
-       return;
-        }
-        if (!dob) {
-          Toast.show({
-            type: 'error',
-            text1: 'Error',
-            text2: 'Date of Birth is required',
-          });
-          return;
-        }
-        if (!street && !isUnhoused) {
-          Toast.show({
-            type: 'error',
-            text1: 'Error',
-            text2: 'Street is required',
-          });
-          return;
-        }
-        if (!city ) {
-          Toast.show({
-            type: 'error',
-            text1: 'Error',
-            text2: 'City is required',
-          });
-          return;
-        }
-        if (!state) {
-          Toast.show({
-            type: 'error',
-            text1: 'Error',
-            text2: 'State is required',
-          });
-          return;
-        }
-      // if (!zip) {
-      //   Toast.show({
-      //     type: 'error',
-      //     text1: 'Error',
-      //     text2: 'Zip is required',
-      //   });
-      //   return;
-      // }
-      // if (!isReceivingAssistance) {
-      //   Toast.show({
-      //     type: 'error',
-      //     text1: 'Error',
-      //     text2: 'Please accept the Public assistance',
-      //   });
-      //   return;
-      // }
-      
-     
+
+    if (firstName.length < 3) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'First name must be at least 3 characters',
+      });
+      return;
+    }
+    if (!lastName) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Last name is required',
+      });
+      return;
+    }
+
+    if (lastName.length < 3) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Last name must be at least 3 characters',
+      });
+      return;
+    }
+    if (!dob) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Date of Birth is required',
+      });
+      return;
+    }
+    if (!street && !isUnhoused) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Street is required',
+      });
+      return;
+    }
+    if (!city) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'City is required',
+      });
+      return;
+    }
+    if (!state) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'State is required',
+      });
+      return;
+    }
+    // if (!zip) {
+    //   Toast.show({
+    //     type: 'error',
+    //     text1: 'Error',
+    //     text2: 'Zip is required',
+    //   });
+    //   return;
+    // }
+    // if (!isReceivingAssistance) {
+    //   Toast.show({
+    //     type: 'error',
+    //     text1: 'Error',
+    //     text2: 'Please accept the Public assistance',
+    //   });
+    //   return;
+    // }
+
     //   if (!phoneNumber) {
     //     Toast.show({
     //       type: 'error',
@@ -150,8 +149,6 @@ export default function Index({ navigation }) {
     //     });
     //     return;
     //   }
-     
-    
 
     // Add additional validation if needed (e.g., email format)
     try {
@@ -191,7 +188,6 @@ export default function Index({ navigation }) {
         contentContainerStyle={appStyles.scrollViewContainer}
         showsVerticalScrollIndicator={false}
         extraScrollHeight={responsiveHeight(20)}>
-
         <CustomTextInput
           label="First Name"
           keyboardType="default"
@@ -200,9 +196,9 @@ export default function Index({ navigation }) {
           responsiveMarginTop={5}
           source={User}
           value={firstName}
-          onChangeText={(text) => setfirstName(text)}
+          onChangeText={text => setfirstName(text)}
         />
-          <CustomTextInput
+        <CustomTextInput
           label="Last Name"
           keyboardType="default"
           placeholder="Doe"
@@ -210,7 +206,7 @@ export default function Index({ navigation }) {
           responsiveMarginTop={5}
           source={User}
           value={lastName}
-          onChangeText={(text) => setlastName(text)}
+          onChangeText={text => setlastName(text)}
         />
         <CustomTextInput
           label="Cell Phone"
@@ -220,45 +216,52 @@ export default function Index({ navigation }) {
           responsiveMarginTop={7}
           source={Phone}
           value={phoneNumber}
-          onChangeText={(text) => setPhoneNumber(text)}
+          onChangeText={text => setPhoneNumber(text)}
         />
 
         <MonthYearPicker
-            label="Date of Birth"
-            responsiveMarginTop={7}
-            source={calendar}
-            onChangeText={(text) => setDOB(text)}
+          label="Date of Birth"
+          responsiveMarginTop={7}
+          source={calendar}
+          onChangeText={text => setDOB(text)}
         />
 
-    {/* <HorizontalLine marginTop={responsiveHeight(6)} width={responsiveWidth(70)} /> */}
-        <View style={[appStyles.createcheckview, {marginTop:responsiveHeight(7)}]}>
+        {/* <HorizontalLine marginTop={responsiveHeight(6)} width={responsiveWidth(70)} /> */}
+        <View
+          style={[appStyles.createcheckview, {marginTop: responsiveHeight(7)}]}>
           <Text style={appStyles.Entertxt}>I am currently unhoused</Text>
-          <CustomCheckbox checked={isUnhoused} onPress={() => setIsUnhoused(!isUnhoused)}/>
+          <CustomCheckbox
+            checked={isUnhoused}
+            onPress={() => setIsUnhoused(!isUnhoused)}
+          />
         </View>
         {/* <View style={[appStyles.createcheckview, { marginTop: responsiveHeight(4) }]}>
           <Text style={appStyles.Entertxt}>I am over the age of 13</Text>
           <CustomCheckbox checked={isOver13} onPress={() => setIsOver13(!isOver13)}/>
         </View> */}
 
-      
-
-        <Text style={[appStyles.modalText1, { marginLeft: responsiveWidth(5), marginTop: responsiveHeight(3) }]}>Address</Text>
-        {!isUnhoused &&
-        <>
+        <Text
+          style={[
+            appStyles.modalText1,
+            {marginLeft: responsiveWidth(5), marginTop: responsiveHeight(3)},
+          ]}>
+          Address
+        </Text>
+        {!isUnhoused && (
+          <>
+            <CustomTextInput
+              label="Street"
+              keyboardType="default"
+              placeholder="street"
+              placeholderMarginLeft={responsiveWidth(3)}
+              responsiveMarginTop={3}
+              source={mappin}
+              value={street}
+              onChangeText={text => setStreet(text)}
+            />
+          </>
+        )}
         <CustomTextInput
-          label="Street"
-          keyboardType="default"
-          placeholder="street"
-          placeholderMarginLeft={responsiveWidth(3)}
-          responsiveMarginTop={3}
-          source={mappin}
-          value={street}
-          onChangeText={(text) => setStreet(text)}
-        />
-    
-        </>
-}
-<CustomTextInput
           label="City"
           keyboardType="default"
           placeholder="city"
@@ -266,9 +269,19 @@ export default function Index({ navigation }) {
           responsiveMarginTop={7}
           source={mappin}
           value={city}
-          onChangeText={(text) => setCity(text)}
+          // onChangeText={text => setCity(text)}
+          onChangeText={text => {
+            const filteredText = text.replace(/[^a-zA-Z\s.-]/g, '');
+            setCity(filteredText);
+          }}
         />
-        <View style={{ flexDirection: 'row', marginLeft: responsiveWidth(5), marginBottom: responsiveHeight(5), marginTop:responsiveHeight(0) }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            marginLeft: responsiveWidth(5),
+            marginBottom: responsiveHeight(5),
+            marginTop: responsiveHeight(0),
+          }}>
           <CustomTextInput
             label="State"
             keyboardType="default"
@@ -279,7 +292,11 @@ export default function Index({ navigation }) {
             source={mappin}
             TextinputWidth={responsiveWidth(28)}
             value={state}
-            onChangeText={(text) => setState(text)}
+            // onChangeText={(text) => setState(text)}
+            onChangeText={text => {
+              const filteredText = text.replace(/[^a-zA-Z\s.-]/g, '');
+              setState(filteredText);
+            }}
           />
           <CustomTextInput
             label="Zip"
@@ -292,15 +309,25 @@ export default function Index({ navigation }) {
             inputWidth={responsiveWidth(42)}
             TextinputWidth={responsiveWidth(28)}
             value={zip}
-            onChangeText={(text) => setZip(text)}
+            onChangeText={text => setZip(text)}
           />
         </View>
         <View style={appStyles.createcheckview2}>
-          <Text style={appStyles.Entertxt}>I am currently receiving some form of public assistance</Text>
-          <CustomCheckbox marginTop={responsiveHeight(0.5)} checked={isReceivingAssistance} onPress={() => setIsReceivingAssistance(!isReceivingAssistance)}/>
+          <Text style={appStyles.Entertxt}>
+            I am currently receiving some form of public assistance
+          </Text>
+          <CustomCheckbox
+            marginTop={responsiveHeight(0.5)}
+            checked={isReceivingAssistance}
+            onPress={() => setIsReceivingAssistance(!isReceivingAssistance)}
+          />
         </View>
-        
-        <TouchableOpacity style={[appStyles.Lubemeupcontainer, { marginTop: responsiveHeight(4) }]}>
+
+        <TouchableOpacity
+          style={[
+            appStyles.Lubemeupcontainer,
+            {marginTop: responsiveHeight(4)},
+          ]}>
           <Button
             label="Continue"
             customImageSource={arrowrightwhite}
@@ -308,7 +335,7 @@ export default function Index({ navigation }) {
             onPress={handleCreateAccount}
           />
         </TouchableOpacity>
-        <View style={{ height: responsiveHeight(12) }} />
+        <View style={{height: responsiveHeight(12)}} />
         {/* <View style={appStyles.loadingContainer}>
           {loading && (
             <LottieView
@@ -319,9 +346,7 @@ export default function Index({ navigation }) {
             />
           )}
         </View> */}
-         <Loaders.AbsolutePrimary
-          isVisible={loading}
-        />
+        <Loaders.AbsolutePrimary isVisible={loading} />
       </KeyboardAwareScrollView>
     </SafeAreaView>
   );

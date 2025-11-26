@@ -1,4 +1,4 @@
-import { View, Text, Image, ScrollView, SafeAreaView, TouchableOpacity, Linking } from 'react-native'
+import { View, Text, Image, ScrollView, TouchableOpacity, Linking } from 'react-native'
 import React, { useState } from 'react'
 import Header from '../../../components/Headers'
 
@@ -7,6 +7,7 @@ import { appStyles } from '../../../services/utilities/appStyles'
 import { GreenLock, Handtea, LeftButton, Redduck, } from '../../../services/utilities/assets'
 import { scale } from 'react-native-size-matters';
 import RightArrow from "../../../assets/images/arrowright.png";
+import {SafeAreaView} from 'react-native-safe-area-context';
 export default function DisasterRelief({ navigation }) {
 
   const [activeTab, setActiveTab] = useState(null);

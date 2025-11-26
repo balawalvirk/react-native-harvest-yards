@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Button, Image, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, Button, Image, ScrollView, TouchableOpacity } from 'react-native';
 import { appStyles } from '../../../services/utilities/appStyles';
 import Header from '../../../components/Headers';
 import CustomTextInput from '../../../components/Textinputs';
@@ -9,6 +9,7 @@ import {
   responsiveHeight,
   responsiveWidth,
 } from 'react-native-responsive-dimensions';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import CouponsView from '../../../components/CouponsView';
 import { scale } from 'react-native-size-matters';
 import { colors } from '../../../services/utilities/color';
@@ -59,6 +60,7 @@ const Coupons = ({ navigation }) => {
   // };
 
   // addCouponsToFirestore();
+// console.log(couponsData, '=== couponsData');
 
   return (
     <SafeAreaView style={appStyles.container}>
@@ -68,7 +70,7 @@ const Coupons = ({ navigation }) => {
         showImage={true}
         onPress={() => navigation.goBack()}
         customTextMarginLeft={responsiveWidth(26)}
-        marginleft={-responsiveWidth(0)}
+        // marginleft={responsiveWidth(0)}
       />
 
       <ScrollView>
@@ -157,7 +159,7 @@ const Coupons = ({ navigation }) => {
           imagemarginleft={responsiveWidth(44)}
         /> */}
 
-        {couponsData.map((coupon, index) => (
+        {/* {couponsData.map((coupon, index) => (
           <CouponsView
             key={index}
             customMarginTop={responsiveHeight(1)}
@@ -170,7 +172,7 @@ const Coupons = ({ navigation }) => {
             messageType='coupon'
             description={coupon.ExpiryDate}       
           />
-        ))}
+        ))} */}
         {couponsData.map((coupon, index) => (
           <CouponsView
             customMarginTop={responsiveHeight(1)}

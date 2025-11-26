@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, ScrollView, StyleSheet, SafeAreaView, Text, Image, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
+import { View, ScrollView, StyleSheet, Text, Image, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
 import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
 import { appStyles } from '../../../services/utilities/appStyles';
 import Header from '../../../components/Headers';
@@ -18,6 +18,7 @@ import { RefreshControl } from 'react-native';
 import auth from '@react-native-firebase/auth';
 import { Loaders } from '../../../components';
 import { useHooks } from './hooks';
+import {SafeAreaView} from 'react-native-safe-area-context';
 const ReservedFood = (props) => {
   const navigation = useNavigation();
 

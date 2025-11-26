@@ -1,7 +1,7 @@
-import { View, Text, Image ,ScrollView,SafeAreaView} from 'react-native'
+import { View, Text, Image ,ScrollView} from 'react-native'
 import React from 'react'
 import Header from '../../../components/Headers'
-
+import {SafeAreaView} from 'react-native-safe-area-context';
 import { responsiveFontSize, responsiveHeight, responsiveWidth, } from 'react-native-responsive-dimensions';
 import { appStyles } from '../../../services/utilities/appStyles'
 import { GreenLock, HYlogowhite, Handtea, LeftButton, Logo, Redduck, Splash2 } from '../../../services/utilities/assets'

@@ -6,7 +6,6 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
 } from 'react-native';
 import {appStyles} from '../../../services/utilities/appStyles';
 import Header from '../../../components/Headers';
@@ -34,6 +33,7 @@ import {scale} from 'react-native-size-matters';
 import {RefreshControl} from 'react-native';
 import Locationview from '../../../components/locationview';
 import {Loaders} from '../../../components';
+import {SafeAreaView} from 'react-native-safe-area-context';
 const Location = ({navigation, route}) => {
   const [isHelpCalloutModalVisible, setHelpCalloutModalVisible] =
     useState(false);
@@ -206,6 +206,7 @@ const Location = ({navigation, route}) => {
                 title={location.title}
                 messageType="location"
                 description={location.location}
+                
               />
             </View>
           </TouchableOpacity>

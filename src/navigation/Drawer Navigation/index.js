@@ -74,8 +74,8 @@ const CustomTabBar = ({state, descriptors, navigation}) => {
               <Image
                 source={icon}
                 style={{
-                  width: scale(24),
-                  height: scale(24),
+                  width: scale(22),
+                  height: scale(22),
                   marginRight: responsiveWidth(2),
                   resizeMode: 'contain',
                   tintColor: isFocused ? colors.color7 : colors.color35,
@@ -84,8 +84,7 @@ const CustomTabBar = ({state, descriptors, navigation}) => {
               <Text
                 style={{
                   fontSize: fontSize.h10,
-                  fontFamily: fontFamily.SatoshiVariable,
-                  fontWeight: '700',
+                  fontFamily: fontFamily.SatoshiBold,
                   color: isFocused ? colors.color7 : colors.color35,
                 }}>
                 {label}

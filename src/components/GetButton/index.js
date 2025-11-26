@@ -9,6 +9,7 @@ const GetButton = ({
     textColor,
     shadowColor,
     marginTop,
+    marginBottom,
     fontSize, 
      marginleft,
     customImageMarginRight,
@@ -27,7 +28,7 @@ const GetButton = ({
     };
     return (
         <TouchableOpacity onPress={onPress}>
-            <View style={[appStyles.getdirectioncontainer,{marginTop:marginTop,width:customwidth,marginLeft:marginleft}]}>
+            <View style={[appStyles.getdirectioncontainer,{marginTop:marginTop, marginBottom:marginBottom ,width:customwidth,marginLeft:marginleft}]}>
             {customImageSource && (
               <Image source={customImageSource} style={[appStyles.Btnarrow, { marginRight: customImageMarginRight }]} />
             )}

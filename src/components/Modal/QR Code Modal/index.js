@@ -123,7 +123,12 @@ const QRcodeModal = ({
             marginTop={responsiveHeight(1)}
             onPress={() => {
               onBackdropPress();
-              navigation.navigate('DrawerNavigation', {screen: 'FindFood'});
+              navigation.navigate('DrawerNavigation', {
+                screen: 'TabNavigator',
+                params: {
+                  screen: 'FindFood',
+                },
+              });
             }}
           />
           <GetButton
@@ -132,10 +137,14 @@ const QRcodeModal = ({
             marginleft={responsiveWidth(2)}
             customImageMarginRight={responsiveWidth(2)}
             marginTop={responsiveHeight(1)}
-            // onPress={() => navigation.navigate('ReserveFood')}
             onPress={() => {
               onBackdropPress();
-              navigation.navigate('DrawerNavigation', {screen: 'ReserveFood'});
+              navigation.navigate('DrawerNavigation', {
+                screen: 'TabNavigator',
+                params: {
+                  screen: 'ReserveFood',
+                },
+              });
             }}
           />
         </View>

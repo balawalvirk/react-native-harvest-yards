@@ -1,5 +1,5 @@
 import React, { useState,useEffect } from 'react';
-import { ScrollView, Text, View, Image, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { ScrollView, Text, View, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { appStyles } from '../../../../services/utilities/appStyles';
 import Header from '../../../../components/Headers';
 import Button from '../../../../components/Button';
@@ -11,6 +11,7 @@ import {
     responsiveHeight,
     responsiveWidth,
 } from 'react-native-responsive-dimensions';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import { scale } from 'react-native-size-matters';
 import CustomTextInput from '../../../../components/Textinputs';
 import { DonationModal } from '../../../../components/Modal/Donation Modal';

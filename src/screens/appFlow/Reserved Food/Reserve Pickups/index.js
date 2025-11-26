@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, ScrollView, TouchableOpacity, FlatList, Text, SafeAreaView, Image, Linking } from 'react-native';
+import { View, ScrollView, TouchableOpacity, FlatList, Text, Image, Linking } from 'react-native';
 import { appStyles } from '../../../../services/utilities/appStyles';
 import Header from '../../../../components/Headers';
 import Button from '../../../../components/Button';
@@ -9,6 +9,7 @@ import {
   responsiveHeight,
   responsiveWidth,
 } from 'react-native-responsive-dimensions';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import CardView from '../../../../components/CardView';
 import CustomTextInput from '../../../../components/Textinputs';
 import { colors } from '../../../../services/utilities/color';
