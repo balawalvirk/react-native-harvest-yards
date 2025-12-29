@@ -187,7 +187,7 @@ export default function Login({navigation}) {
   return (
     <View style={appStyles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <Image source={Splash2} style={appStyles.logo} />
+        <Image source={Splash2} style={[appStyles.logo, {marginTop:responsiveHeight(8)}]} />
         <Text style={appStyles.Accounttxt}>Login To Your Account</Text>
         {/* <Text style={appStyles.Entertxt}>Enter Your Email Address And Password</Text> */}
         <CustomTextInput
